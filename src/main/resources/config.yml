@@ -1,0 +1,157 @@
+# MythicDamageRanking 設定檔
+# 傷害排行與掉落物分配系統
+
+# ================================================
+# 浮字排行榜設定
+# ================================================
+hologram:
+  # 是否啟用浮字排行榜
+  enabled: true
+  # 浮字顯示時間（秒）
+  duration: 30
+  # 排行榜標題
+  header: "&6&l⚔ 傷害排行榜 ⚔"
+  # 排行榜格式 - 可用變數: {rank}, {player}, {damage}, {percent}, {loot}
+  format: "&e#{rank} &f{player} &7- &c{damage} &7({percent}%) {loot}"
+  # 最多顯示幾名玩家
+  max-display: 10
+  # 浮字高度偏移（相對於怪物死亡位置）
+  y-offset: 2.0
+
+# ================================================
+# 傷害門檻設定
+# 玩家需達到一定傷害比例才能獲得掉落物
+# ================================================
+damage-thresholds:
+  # 銅獎 - 達到總傷害 5% 以上
+  tier1:
+    min-damage-percent: 5
+    drop-chance: 50
+    max-items: 2
+  # 銀獎 - 達到總傷害 20% 以上
+  tier2:
+    min-damage-percent: 20
+    drop-chance: 80
+    max-items: 4
+  # 金獎 - 達到總傷害 40% 以上
+  tier3:
+    min-damage-percent: 40
+    drop-chance: 100
+    max-items: 8
+
+# ================================================
+# 傷害第一名額外獎勵
+# ================================================
+top-damager-bonus:
+  # 是否啟用第一名額外獎勵
+  enabled: true
+  # 額外獲得的物品數量
+  bonus-items: 2
+  # 是否保證獲得掉落（無視機率）
+  guaranteed-drop: true
+
+# ================================================
+# 掉落物設定
+# ================================================
+loot:
+  # 是否取消 MythicMobs 原本的掉落機制
+  cancel-vanilla-drops: true
+  # true = 掉落物直接進入玩家背包
+  # false = 掉落物掉落在地上
+  direct-to-inventory: false
+  # 是否啟用專屬撿取（掉落物只有該玩家能撿取）
+  pickup-priority: true
+  # 專屬撿取時間（秒），超過時間後任何人都能撿
+  pickup-duration: 60
+  # 是否讓掉落物發光
+  drop-glow: true
+  # 是否在掉落物上顯示物品名稱
+  drop-name-display: true
+
+# ================================================
+# 訊息設定
+# ================================================
+messages:
+  prefix: "&8[&6傷害排行&8] "
+  damage-recorded: "&a你對 &e{mob} &a造成了 &c{damage} &a點傷害！"
+  loot-received: "&6恭喜！你獲得了 &e{count} &6件掉落物：&f{items}"
+  no-loot-threshold: "&7你的傷害不足以獲得掉落物。"
+  no-loot-unlucky: "&c運氣不好！你達到了傷害門檻，但這次沒有抽中掉落物。"
+  reload-success: "&a設定檔重新載入成功！"
+  no-permission: "&c你沒有權限執行此指令。"
+
+# ================================================
+# 啟用傷害排行的生怪點列表
+# 只有從這些生怪點生成的怪物才會啟用完整功能（傷害追蹤、排行榜、掉落物分配）
+# 未列出的生怪點生成的怪物只會套用專屬撿取功能
+# ================================================
+enabled-spawners:
+  - fuben1Boss
+  - fuben2Boss
+
+# ================================================
+# Boss 重生公告設定
+# ================================================
+respawn-announcement:
+  enabled: true
+  # 公告訊息 (支援顏色代碼，{name}=怪物名稱, {location}=座標)
+  message: "&6[公告] &c{name} &e已經在 &f{location} &e重生了！快前往討伐！"
+  # 標題 (Title) 設定 (留空則不顯示)
+  title: "&c&l☠ {name} 重生 ☠"
+  subtitle: "&e正在等待勇者前往討伐..."
+  # 音效 (Sound) 設定 (格式: SONUD_NAME,volume,pitch) (留空則不播放)
+  sound: "UI_TOAST_CHALLENGE_COMPLETE,1.0,1.0"
+
+# ================================================
+# Boss 重生倒數計時浮字
+# ================================================
+respawn-timer:
+  # 是否啟用 (需要安裝 DecentHolograms)
+  enabled: true
+  # 更新頻率 (tick)
+  update-interval: 20
+  # 浮字高度偏移 (相對於生怪點設定的位置)
+  y-offset: 2.5
+  # 顯示格式
+  # 當 Boss 處於冷卻中
+  line-cooldown: "&c&l☠ {name} &c下次重生: &e{time}"
+  # 當 Boss 可生成時
+  line-available: "&a&l✔ {name} &a目前可挑戰！"
+  # 當生怪點還未加載時顯示
+  line-loading: "&7&o正在計算 {name} 重生時間..."
+  # 是否在冷卻結束時強制生成 (無視玩家距離)
+  force-spawn: true
+  # 強制生成時是否自動加載區塊 (建議開啟)
+  load-chunk: true
+  # 是否在怪物死亡後才開始計算冷卻時間
+  # true = 怪物死亡後，生怪點冷卻時間重置為最大值，開始倒數
+  # false = 怪物生成時就開始計算冷卻 (預設 MythicMobs 行為)
+  cooldown-after-death: true
+
+
+
+# ================================================
+# 指定怪物的自訂門檻設定（可選）
+# 未在這裡特別設定的怪物將使用上方的預設 damage-thresholds
+# ================================================
+mob-custom-thresholds:
+  # 範例：骷髏王 BOSS 使用較低的門檻
+  # SkeletonKing:
+  #   tier1:
+  #     min-damage-percent: 5
+  #     drop-chance: 50
+  #     max-items: 3
+  #   tier2:
+  #     min-damage-percent: 15
+  #     drop-chance: 70
+  #     max-items: 5
+  #   tier3:
+  #     min-damage-percent: 30
+  #     drop-chance: 100
+  #     max-items: 10
+
+# ================================================
+# 除錯模式
+# ================================================
+debug: false
+

@@ -1,0 +1,24 @@
+name: MythicDamageRanking
+version: ${project.version}
+main: com.helloyu.mythicdamageranking.MythicDamageRanking
+api-version: '1.21'
+description: MythicMobs Damage Ranking and Loot Distribution System
+author: HelloYu
+depend:
+  - MythicMobs
+softdepend:
+  - DecentHolograms
+
+commands:
+  mythicdamageranking:
+    description: MythicDamageRanking main command
+    aliases: [mdr, damagerank]
+    usage: /<command> [reload|stats]
+
+permissions:
+  mythicdamageranking.admin:
+    description: Admin permission
+    default: op
+  mythicdamageranking.stats:
+    description: View damage statistics
+    default: true
